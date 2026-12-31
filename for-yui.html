@@ -435,7 +435,59 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
-  </style>
+  
+/* Lapisan mobile */
+html{scroll-padding-bottom:140px}
+html{background:#080d25;-webkit-text-size-adjust:100%}
+body{background-attachment:scroll}
+body{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+button:not(:disabled):active{transform:scale(.96)}
+.secret-button:active{opacity:.7}
+#sky{height:100lvh}
+.scene,.music,.bottom-nav{backdrop-filter:none}
+.scene{animation-name:rise;overflow-wrap:break-word}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.music button,.secret-button{min-width:44px;min-height:44px}
+.secret-button{top:max(12px,env(safe-area-inset-top))}
+.music{right:max(10px,env(safe-area-inset-right));background:rgba(8,13,37,.94)}
+main{padding:calc(80px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(146px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.bottom-nav{grid-template-columns:1fr 1fr;grid-template-areas:"dots dots" "back next";gap:2px 12px;padding:4px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,13,37,.97)}
+.progress{grid-area:dots;gap:0}
+.bottom-nav .progress button,.bottom-nav .progress button[aria-current]{width:40px;height:44px;background:none;display:grid;place-items:center}
+.progress button::after{content:"";width:8px;height:8px;border-radius:9px;background:#ffffff55;transition:width .25s}
+.progress button[aria-current]::after{width:24px;background:var(--gold)}
+#back{grid-area:back}#next{grid-area:next}
+.bottom-nav .soft-button{min-height:46px;font-size:.95rem;min-width:120px}
+.eyebrow{text-transform:none;letter-spacing:.03em;font-size:.875rem}
+.time-unit span,.clock-label,.small-note{font-size:.75rem}
+.card-copy,.story-card[aria-expanded="true"] .card-copy{display:none;max-height:none;opacity:1;font-size:1rem}
+.story-card[aria-expanded="true"] .card-copy{display:block;animation:unfold .5s ease both}
+.card-heading::after{content:"+";margin-left:auto;font-family:var(--sans);color:var(--pink)}
+.story-card[aria-expanded="true"] .card-heading::after{content:"\2212"}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}}
+.paper{font-size:1.125rem;line-height:1.85;animation:unroll .9s ease both;transform-origin:top}
+@keyframes unroll{from{opacity:0;transform:perspective(700px) rotateX(-18deg)}}
+.skip-button{min-height:44px;padding:0 16px}
+@media(min-width:760px){.bottom-nav{padding-left:calc(50% - 230px);padding-right:calc(50% - 230px)}}
+@media(max-width:600px){
+.topline{display:none}
+.scene{padding:26px 18px}
+h1{font-size:clamp(2.2rem,10.5vw,3rem)}
+h2{font-size:clamp(1.8rem,8.5vw,2.3rem)}
+.story-copy,.lead,.prayer{text-align:left}
+#gate{padding-top:20px}
+#gate .moon{width:58px;height:58px;margin-bottom:14px}
+#gate .ornament{margin:12px auto}
+#gate .envelope{margin:26px auto 18px;scale:.88}
+body.unlocked #gate .moon,body.unlocked #gate .eyebrow,body.unlocked #gate .ornament{display:none!important}
+}
+@media(max-width:600px) and (max-height:700px){
+body.unlocked #gate .envelope{display:none}
+body.unlocked main:has(+ .bottom-nav[hidden]){padding-bottom:24px}
+}
+@media(max-width:340px){main{padding-left:10px;padding-right:10px}.scene{padding:22px 14px}.paper{padding:20px 16px}.countdown{gap:4px}}
+</style>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -443,7 +495,7 @@
 
   <div class="topline" aria-hidden="true"><span class="topline-mark">✦</span><span>A little universe, made for you</span></div>
 
-  <audio id="song" src="./romantic-song.mp3" loop preload="none"></audio>
+  <audio id="song" src="./romantic-song.mp3" loop preload="auto"></audio>
   <div class="music" id="music" hidden aria-label="Kontrol musik">
     <span class="music-label">A song for you</span>
     <span class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -498,7 +550,8 @@
         <p>Cerita kita belum panjang. Halamannya masih sedikit. Tapi aku sudah bersyukur karena di salah satu halaman itu, aku bisa kenal seseorang seperti kamu.</p>
         <p>Kita ada di tempat yang berbeda, dan layar ini yang jadi jembatannya. Anehnya, kamu nggak selalu terasa jauh.</p>
         <p>Kadang kamu hadir lewat pesan singkat. Lewat obrolan yang ngalor-ngidul. Lewat perhatian kecil, dan waktu yang kamu sisihkan buat aku.</p>
-        <p class="quote">Ternyata hadir itu nggak selalu soal jarak.</p>
+        <p>Aku juga tahu kita tumbuh dengan keyakinan yang berbeda. Aku ingin selalu menghormati hal yang penting buatmu, sebagaimana aku berharap kita bisa saling memberi ruang untuk tetap menjadi diri sendiri.</p>
+        <p class="quote">Ternyata hadir itu nggak selalu soal jarak, dan saling menyayangi juga berarti saling menghormati.</p>
       </div>
     </section>
 
@@ -529,6 +582,7 @@
     <section class="scene" hidden aria-labelledby="letter-title">
       <p class="eyebrow">A letter, just for you</p>
       <h2 id="letter-title">Surat dari Liam</h2>
+      <button class="skip-button" id="showAll" type="button">Tampilkan semua surat</button>
       <article class="paper" id="letter">
         <p>Hai Yui,</p>
         <p>Aku sudah baca suratmu. Jujur, ada bagian yang bikin aku diam dulu sebentar. Jadi ini balasanku.</p>
@@ -537,22 +591,21 @@
         <p>Kamu bilang aku nggak harus selalu kuat sendirian. Kamu juga, ya. Kalau harimu berat, cerita saja. Nggak perlu rapi, nggak perlu nunggu baik-baik dulu. Aku mungkin nggak selalu punya jawabannya, tapi aku mau berusaha mendengarkan.</p>
         <p>Dan soal kabar bahagia, iya, aku mau kamu jadi salah satu orang pertama yang tahu. Aku juga mau jadi tempat kamu membawa kabarmu, sekecil apa pun.</p>
         <p>Kita memang masih baru, dan ada jarak di antara kita. Aku harap obrolan dan perhatian sederhana tetap bisa bikin kita merasa dekat. Aku ingin hubungan ini jadi tempat yang nyaman buat kita berdua, tempat kita saling dukung dan belajar saling mengerti.</p>
-        <p>Semoga Tuhan Yesus selalu menyertai kamu, Yui.</p>
+        <p>Aku akan tetap mendoakan hal-hal baik untukmu, dengan keyakinanku sendiri dan dengan rasa hormat pada keyakinanmu.</p>
         <p class="paper-signoff">Selamat Tahun Baru.<br>Sayang,<br>Liam</p>
       </article>
-      <button class="skip-button" id="showAll" type="button">Tampilkan semua surat</button>
     </section>
 
     <section class="scene" hidden aria-labelledby="prayer-title">
-      <p class="eyebrow">A little prayer for you</p>
-      <h2 id="prayer-title">Doa untukmu</h2>
+      <p class="eyebrow">A wish from my heart</p>
+      <h2 id="prayer-title">Doa dan harapan untukmu</h2>
       <div class="prayer calm-note">
-        <p>Tuhan Yesus,<br>aku menitipkan Yui ke dalam penyertaan-Mu.</p>
-        <p>Temani setiap langkahnya dan berikan dia kesehatan.</p>
-        <p>Saat ada kesulitan, kuatkan dia. Saat pikirannya ramai, jaga hatinya tetap damai.</p>
-        <p>Tolong dia meraih hal-hal baik yang sedang dia usahakan, dan jawab doa-doanya menurut cara dan waktu-Mu.</p>
-        <p>Tuntun dia bertumbuh dan makin bijaksana, serta selalu ingat bahwa dia berharga.</p>
-        <p class="quote">Tuhan Yesus memberkatimu selalu, Yui. Amin.</p>
+        <p>Yui, aku tahu kita tumbuh dengan keyakinan yang berbeda. Aku nggak ingin kamu merasa harus menjadi sama denganku agar bisa dihargai dan disayangi.</p>
+        <p>Di suratmu, kamu mendoakanku dengan cara yang dekat dengan imanku. Buatku itu bukan hal kecil. Terima kasih, ya.</p>
+      <p>Aku menghormati imanmu dan hal-hal yang kamu pegang. Aku berharap kita selalu bisa saling mendengarkan tanpa menghakimi, berbicara dengan jujur, dan memberi ruang bagi satu sama lain untuk tetap menjadi diri sendiri.</p>
+        <p>Dalam doaku, aku menitipkan harapan-harapan baik untukmu: semoga kamu selalu diberi kesehatan, ketenangan hati, dan kekuatan saat menghadapi hari-hari yang berat.</p>
+        <p>Semoga segala hal baik yang sedang kamu usahakan diberi kemudahan. Semoga langkahmu dipenuhi kebaikan, dan semoga kamu selalu tahu bahwa dirimu berharga.</p>
+        <p class="quote">Kita mungkin tidak memiliki keyakinan yang sama, Yui, tetapi aku ingin selalu menghormati keyakinanmu dan menyayangimu dengan tulus.</p>
       </div>
     </section>
 
@@ -618,9 +671,9 @@
             signal: controller.signal
           });
           const serverDate = Date.parse(response.headers.get('date') || '');
-          if (response.ok && Number.isFinite(serverDate)) {
+          if (response.ok && Number.isFinite(serverDate) && Math.abs(serverDate - Date.now()) > 3000) {
             const difference = serverDate - Date.now();
-            if (Math.abs(difference) < 5 * 60 * 1000) serverOffset = difference;
+            serverOffset = difference;
           }
         } catch (_) {
           // Tidak masalah: gunakan waktu perangkat.
@@ -651,6 +704,7 @@
 
       function unlock() {
         unlocked = true;
+    document.body.classList.add('unlocked');
         $('waiting').hidden = true;
         $('newYearTitle').hidden = false;
         $('openSurprise').hidden = false;
@@ -699,13 +753,14 @@
             if (volume >= .3) window.clearInterval(audioFadeTimer);
           }, 130);
           updateMusicControls();
-        }).catch(() => {
+        }).catch((error) => {
           updateMusicControls();
-          showToast('Ketuk tombol ▶ untuk memulai musik.');
+          if (error.name === 'NotAllowedError') showToast('Ketuk tombol ▶ untuk memulai musik.');
         });
       }
 
       song.addEventListener('error', disableMusic);
+  if (song.error) disableMusic();
       song.addEventListener('play', updateMusicControls);
       song.addEventListener('pause', updateMusicControls);
       $('playMusic').addEventListener('click', () => {
@@ -754,7 +809,8 @@
         updateProgress();
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         if (currentScene === 3 && !letterRevealed) revealLetter();
-        if (currentScene === scenes.length - 1) launchFireworks(7);
+        if (currentScene === 0) launchFireworks(3);
+    if (currentScene === scenes.length - 1) launchFireworks(7);
       }
 
       function revealLetter() {
@@ -788,7 +844,17 @@
         playMusic();
         showScene(0);
       });
-      $('back').addEventListener('click', () => showScene(currentScene - 1));
+      let touchStart = null;
+  const main = document.querySelector('main');
+  main.addEventListener('touchstart', (e) => { touchStart = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  main.addEventListener('touchend', (e) => {
+    if (!touchStart || $('navigation').hidden) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) showScene(currentScene + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  $('back').addEventListener('click', () => showScene(currentScene - 1));
       $('next').addEventListener('click', () => showScene(currentScene + 1));
       $('readAgain').addEventListener('click', () => showScene(0));
       $('showAll').addEventListener('click', revealAllLetter);
@@ -831,13 +897,15 @@
       let animationFrame = 0;
 
       function resizeSky() {
-        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    // Bilah alamat HP mengubah tinggi layar; jangan acak ulang bintang.
+    if (window.innerWidth === canvasWidth && window.innerHeight <= canvasHeight) return;
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
         canvasWidth = window.innerWidth;
-        canvasHeight = window.innerHeight;
+        canvasHeight = Math.max(window.innerHeight, canvas.clientHeight);
         canvas.width = Math.round(canvasWidth * pixelRatio);
         canvas.height = Math.round(canvasHeight * pixelRatio);
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-        const starCount = Math.min(190, Math.max(65, Math.floor(canvasWidth * canvasHeight / 5200)));
+        const starCount = Math.min(190, Math.max(45, Math.floor(canvasWidth * canvasHeight / 7000)));
         stars = Array.from({ length: starCount }, () => ({
           x: Math.random() * canvasWidth,
           y: Math.random() * canvasHeight,
@@ -890,7 +958,10 @@
           const alpha = prefersReducedMotion ? star.alpha : star.alpha * (.72 + .28 * Math.sin(timestamp / 950 + star.phase));
           drawDot(star.x, star.y, star.radius, '#fffaf2', alpha);
         });
-        particles = particles.filter((particle) => (particle.life -= .014) > 0);
+        if (!prefersReducedMotion && currentScene === scenes.length - 1 && !$('navigation').hidden && Math.random() < .12) {
+      particles.push({ x: Math.random() * canvasWidth, y: canvasHeight, vx: 0, vy: -2.4 - Math.random() * 2, life: 1, color: '#ead3a0', radius: 1.4 });
+    }
+    particles = particles.filter((particle) => (particle.life -= .014) > 0);
         particles.forEach((particle) => {
           particle.x += particle.vx;
           particle.y += particle.vy;
@@ -954,7 +1025,7 @@
       resizeSky();
       if (!prefersReducedMotion) startSkyAnimation();
       updateCountdown();
-      window.setInterval(updateCountdown, 1000);
+      window.setInterval(updateCountdown, 250);
       syncServerClock();
     })();
   </script>
