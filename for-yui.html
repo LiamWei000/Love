@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Little Universe for Yui</title>
+<style>
+:root{--navy:#090d26;--violet:#2b1a4f;--gold:#e8cf98;--lav:#c4b5ea;--white:#fbf6ee;--pink:#efb8c8;--serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;overflow-x:hidden;color:var(--white);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 80% 10%,#4a2b6e99,transparent 55%),radial-gradient(ellipse at 10% 85%,#7a3f6a55,transparent 50%),linear-gradient(170deg,var(--navy),var(--violet) 65%,#141036) fixed}
+body::before{content:"";position:fixed;inset:-20%;background:linear-gradient(115deg,transparent 40%,#c4b5ea17 48%,#e8cf9812 52%,transparent 62%);pointer-events:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:640px;margin:auto;padding:76px 22px 110px;min-height:100vh;display:flex;align-items:center;text-align:center}
+section{width:100%;animation:in 1s ease both}
+@keyframes in{from{opacity:0;filter:blur(8px)}}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2}
+h1{font-size:clamp(2.4rem,10vw,4rem);color:var(--gold);text-shadow:0 0 30px #e8cf9855}
+h2{font-size:clamp(1.9rem,7vw,2.6rem);color:var(--gold);margin-bottom:20px}
+p{margin:0 0 16px}
+.quote{font:italic 1.35rem/1.6 var(--serif);color:var(--lav)}
+button{font:inherit;color:var(--white);background:#ffffff0d;border:1px solid #e8cf9888;border-radius:99px;padding:11px 24px;cursor:pointer;transition:.3s}
+button:hover{background:#e8cf9826}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.main{background:var(--gold);color:var(--navy);font-weight:600;margin-top:18px}
+.main:hover{background:#f6e2b5}
+.moon{width:92px;height:92px;border-radius:50%;margin:0 auto 22px;display:block;border:0;padding:0;background:radial-gradient(circle at 35% 35%,#fffaf0,#e8cf98 70%,#c9a96e);box-shadow:0 0 50px #e8cf9877}
+.clock{font:1.1rem var(--serif);letter-spacing:.12em;color:var(--lav)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 26px}
+.count b{display:block;font:500 clamp(2rem,9vw,3rem) var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.env{width:190px;height:122px;margin:40px auto 24px;position:relative;background:#d9c7ee;border-radius:6px;box-shadow:0 14px 50px #0008}
+.env i{position:absolute;inset:0;background:#c4b1e2;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:1s;z-index:2}
+.env s{position:absolute;left:50%;top:58%;translate:-50% -50%;z-index:3;text-decoration:none;color:#8d3b5c;font-size:30px;transition:.6s}
+.env u{position:absolute;inset:12px;background:var(--white);border-radius:3px;transition:1s .5s}
+.open i{transform:rotateX(180deg);z-index:0}.open u{translate:0 -38px}.open s{opacity:0}
+.card{display:block;width:100%;border-radius:16px;margin-bottom:12px;text-align:left;padding:18px 20px;font:500 1.3rem var(--serif);color:var(--gold)}
+.card span{display:none;font:16px/1.75 system-ui,sans-serif;color:var(--white);margin-top:10px}
+.card[aria-expanded=true]{background:#efb8c817;transform-origin:top}
+.card[aria-expanded=true] span{display:block;animation:flip .8s both}
+@keyframes flip{from{opacity:0;transform:perspective(600px) rotateX(-50deg)}}
+.paper{background:#fbf6ee;color:#2d2342;border-radius:6px;padding:30px 24px;text-align:left;font:1.2rem/1.75 var(--serif);box-shadow:0 20px 60px #0009;margin-bottom:8px}
+.paper p{transition:opacity .9s}.paper .wait{opacity:0}
+.pair{width:100%;height:150px}
+.pair circle{fill:var(--gold);filter:drop-shadow(0 0 9px var(--gold));animation:tw 3s infinite alternate}
+.pair circle+circle{fill:var(--pink);animation-delay:1.5s}
+@keyframes tw{from{opacity:.55}}
+.calm{text-shadow:0 0 16px #c4b5ea55}
+nav{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;background:linear-gradient(transparent,var(--navy) 45%);z-index:3}
+#dots{display:flex;gap:7px}#dots i{width:7px;height:7px;border-radius:9px;background:#ffffff33;transition:.4s}#dots i.on{width:20px;background:var(--gold)}
+#music{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:6px;align-items:center;z-index:4}
+#music button{padding:6px 13px;background:#090d26cc}
+.eq{display:flex;gap:2px;height:16px;align-items:end}.eq i{width:3px;height:4px;background:var(--gold)}
+.playing i{animation:eq .9s infinite alternate}.playing i:nth-child(2){animation-delay:.3s}.playing i:nth-child(3){animation-delay:.55s}
+@keyframes eq{to{height:16px}}
+#secret{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top));border:0;background:none;color:var(--gold);font-size:22px;padding:6px;z-index:4;animation:tw 2s infinite alternate}
+#toast{position:fixed;left:20px;right:20px;top:72px;max-width:420px;margin:auto;padding:16px;border-radius:14px;background:#20163ff2;border:1px solid #efb8c877;text-align:center;font:italic 1.15rem var(--serif);z-index:5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<audio id="song" src="./romantic-song.mp3" loop preload="auto"></audio>
+<div id="music" hidden>
+ <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+ <button id="play" aria-label="Putar musik">▶</button>
+ <button id="mute" aria-label="Matikan suara">🔊</button>
+</div>
+<button id="secret" aria-label="Bintang rahasia">✦</button>
+<div id="toast" role="status" hidden></div>
+
+<main>
+<section id="gate">
+ <div class="moon" aria-hidden="true"></div>
+ <h1>A Little Universe for Yui</h1>
+ <p class="quote">A little surprise for the girl who makes my universe brighter.</p>
+ <div id="waiting">
+  <p class="clock" id="clock"></p>
+  <div class="count" role="timer">
+   <div><b id="d">00</b>hari</div><div><b id="h">00</b>jam</div><div><b id="m">00</b>menit</div><div><b id="s">00</b>detik</div>
+  </div>
+ </div>
+ <h2 id="hny" hidden>Happy New Year!</h2>
+ <div class="env" id="env" aria-hidden="true"><u></u><i></i><s>♥</s></div>
+ <p id="msg">Yui, ada sesuatu yang kubuat cuma untukmu. Sepotong isi hatiku, yang sedang menunggu jam 12 untuk dibuka.<br>— Liam</p>
+ <button class="main" id="start" hidden>Open Your Surprise</button>
+</section>
+
+<section class="scene" hidden>
+ <h1>Happy New Year, Yui.</h1>
+ <p class="quote">Among all the things this new year brings, I'm grateful that I get to start it with you in my story.</p>
+ <p>Dari semua hal yang mungkin dibawa tahun baru ini, aku bersyukur bisa memulainya dengan kamu di dalam ceritaku.</p>
+</section>
+
+<section class="scene" hidden>
+ <h2>Sedikit cerita tentang kita</h2>
+ <p>Cerita kita belum panjang. Halamannya masih sedikit. Tapi aku sudah bersyukur karena di salah satu halaman itu, aku bisa kenal seseorang seperti kamu.</p>
+ <p>Kita ada di tempat yang berbeda, dan layar ini yang jadi jembatannya. Anehnya, kamu nggak selalu terasa jauh.</p>
+ <p>Kadang kamu hadir lewat pesan singkat. Lewat obrolan yang ngalor-ngidul. Lewat perhatian kecil, dan waktu yang kamu sisihkan buat aku.</p>
+ <p class="quote">Ternyata hadir itu nggak selalu soal jarak.</p>
+</section>
+
+<section class="scene" hidden>
+ <h2>Hal yang ingin kamu tahu</h2>
+ <button class="card" aria-expanded="false">01. Thank You for Coming Into My Life<span>Makasih sudah datang ke hidupku. Aku nggak selalu pintar bilangnya, tapi adanya kamu bikin hari-hariku punya sesuatu yang kutunggu.</span></button>
+ <button class="card" aria-expanded="false">02. Distance Doesn't Erase Feelings<span>Kita kenal dan dekat lewat layar, tapi yang kurasakan bukan sesuatu yang pura-pura. Jarak memang ada. Arti kamu buatku juga ada.</span></button>
+ <button class="card" aria-expanded="false">03. You Deserve Beautiful Things<span>Semoga kamu sehat, hatimu tenang, dan banyak hal baik mampir ke kamu, termasuk yang kecil-kecil: tidur nyenyak, makanan enak, dan alasan buat ketawa.</span></button>
+ <button class="card" aria-expanded="false">04. Let's Grow Together<span>Aku mau kenal kamu lebih dalam, pelan-pelan saja. Belajar ngerti kapan kamu butuh didengar, kapan butuh ditemani, dan jadi pasangan yang lebih baik dari hari ke hari.</span></button>
+</section>
+
+<section class="scene" hidden>
+ <h2>Surat dari Liam</h2>
+ <article class="paper" id="letter">
+  <p>Hai Yui,</p>
+  <p>Aku sudah baca suratmu. Jujur, ada bagian yang bikin aku diam dulu sebentar. Jadi ini balasanku.</p>
+  <p>Kamu berterima kasih karena aku mau dengar cerita randommu. Padahal aku senang dengarnya. Dari cerita-cerita itu aku jadi tahu sedikit demi sedikit soal kamu, dan aku masih mau tahu lebih banyak.</p>
+  <p>Makasih ya, sudah jadi bagian dari awal perjalananku yang baru. Makasih buat perhatianmu, waktumu, dan sayangmu. Kamu bilang kehadiranku bikin tahunmu lebih berwarna. Kamu juga begitu buatku.</p>
+  <p>Kamu bilang aku nggak harus selalu kuat sendirian. Kamu juga, ya. Kalau harimu berat, cerita saja. Nggak perlu rapi, nggak perlu nunggu baik-baik dulu. Aku mungkin nggak selalu punya jawabannya, tapi aku mau berusaha mendengarkan.</p>
+  <p>Dan soal kabar bahagia, iya, aku mau kamu jadi salah satu orang pertama yang tahu. Aku juga mau jadi tempat kamu membawa kabarmu, sekecil apa pun.</p>
+  <p>Kita memang masih baru, dan ada jarak di antara kita. Aku harap obrolan dan perhatian sederhana tetap bisa bikin kita merasa dekat. Aku ingin hubungan ini jadi tempat yang nyaman buat kita berdua, tempat kita saling dukung dan belajar saling mengerti.</p>
+  <p>Semoga Tuhan Yesus selalu menyertai kamu, Yui.</p>
+  <p>Selamat Tahun Baru.<br>Sayang,<br>Liam</p>
+ </article>
+ <button id="skip">Tampilkan semua</button>
+</section>
+
+<section class="scene calm" hidden>
+ <h2>Doa untukmu</h2>
+ <p>Tuhan Yesus,<br>aku menitipkan Yui ke dalam penyertaan-Mu.</p>
+ <p>Temani setiap langkahnya dan berikan dia kesehatan.</p>
+ <p>Saat ada kesulitan, kuatkan dia. Saat pikirannya ramai, jaga hatinya tetap damai.</p>
+ <p>Tolong dia meraih hal-hal baik yang sedang dia usahakan, dan jawab doa-doanya menurut cara dan waktu-Mu.</p>
+ <p>Tuntun dia bertumbuh dan makin bijaksana, serta selalu ingat bahwa dia berharga.</p>
+ <p class="quote">Tuhan Yesus memberkatimu selalu, Yui. Amin.</p>
+</section>
+
+<section class="scene" hidden>
+ <h2>Tahun baru, bab baru</h2>
+ <svg class="pair" viewBox="0 0 300 120" role="img" aria-label="Dua bintang bersinar di langit yang sama"><path d="M55 80Q150-15 245 45" fill="none" stroke="#c4b5ea66" stroke-dasharray="2 7"/><circle cx="55" cy="80" r="7"/><circle cx="245" cy="45" r="7"/></svg>
+ <p>Dua bintang, dua tempat, satu langit.</p>
+ <p>Buatku, yang penting bukan sudah berapa lama kita jalan, tapi apakah kita mau terus saling mengenal, memahami, dan menghargai.</p>
+ <p>Semoga tahun ini ada lebih banyak obrolan seru, tawa, saling dukung, dan kesempatan untuk tumbuh bareng.</p>
+</section>
+
+<section class="scene" hidden>
+ <h1>Happy New Year, My Favorite Person.</h1>
+ <p class="quote">Thank you for being part of my story, Yui. Here's to more little moments, more conversations, more laughter, and more beautiful chapters together.</p>
+ <p>Selamat tahun baru, orang favoritku. Makasih sudah ada. Aku senang ceritaku sekarang punya namamu.</p>
+ <h2>With love, Liam.</h2>
+ <button id="again">Baca lagi dari awal</button>
+</section>
+</main>
+
+<nav id="nav" hidden><button id="back">Kembali</button><div id="dots" aria-hidden="true"></div><button id="next">Lanjut</button></nav>
+
+<script>
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Waktu: timestamp WIB, dikoreksi dengan jam server */
+const target=Date.parse('2027-01-01T00:00:00+07:00');
+let offset=0,opened=false;
+if(location.protocol.startsWith('http'))fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const t=Date.parse(r.headers.get('date'));if(t&&Math.abs(t-Date.now())>3000)offset=t-Date.now()}).catch(()=>{});
+const preview=new URLSearchParams(location.search).has('buka');
+function tick(){
+ const now=Date.now()+offset;let left=Math.max(0,Math.ceil((target-now)/1000));
+ $('clock').textContent=new Date(now).toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB';
+ [['d',86400],['h',3600],['m',60],['s',1]].forEach(([id,n])=>{$(id).textContent=String(Math.floor(left/n)).padStart(2,'0');left%=n});
+ if(!opened&&(preview||now>=target))unlock();
+}
+function unlock(){
+ opened=true;$('waiting').hidden=true;$('hny').hidden=$('start').hidden=false;$('env').classList.add('open');
+ $('msg').textContent='Selamat Tahun Baru, Yui. Hadiahmu sudah terbuka.';fireworks(6);
+}
+
+/* Musik */
+const song=$('song');let fade,broken=false;
+function noSong(){broken=true;$('play').disabled=$('mute').disabled=true;$('play').title='Musik tidak tersedia';ui()}
+function ui(){const on=!song.paused&&!broken;$('play').textContent=on?'❚❚':'▶';$('play').setAttribute('aria-label',on?'Jeda musik':'Putar musik');$('eq').classList.toggle('playing',on&&!song.muted)}
+function play(){
+ if(broken)return;song.volume=0;clearInterval(fade);
+ song.play().then(()=>{fade=setInterval(()=>{song.volume=Math.min(.3,song.volume+.015);if(song.volume>=.3)clearInterval(fade)},150)}).catch(ui);
+}
+song.onerror=noSong;if(song.error)noSong();
+song.onplay=song.onpause=ui;
+$('play').onclick=()=>song.paused?play():song.pause();
+$('mute').onclick=()=>{song.muted=!song.muted;$('mute').textContent=song.muted?'🔇':'🔊';$('mute').setAttribute('aria-label',song.muted?'Nyalakan suara':'Matikan suara');ui()};
+
+/* Adegan */
+const scenes=[...document.querySelectorAll('.scene')];let at=0,typed=false,timer;
+scenes.forEach(()=>$('dots').append(document.createElement('i')));
+function show(i){
+ at=i;$('gate').hidden=true;scenes.forEach((s,n)=>s.hidden=n!==i);
+ [...$('dots').children].forEach((d,n)=>d.className=n===i?'on':'');
+ $('back').disabled=!i;$('next').disabled=i===scenes.length-1;
+ $('nav').setAttribute('aria-label','Adegan '+(i+1)+' dari '+scenes.length);
+ scrollTo({top:0});if(i===3&&!typed)type();if(i===6)fireworks(8);
+}
+const paras=[...document.querySelectorAll('#letter p')];
+function type(){
+ typed=true;if(calm){$('skip').hidden=true;return}
+ let n=0;paras.forEach(p=>p.classList.add('wait'));
+ const step=()=>{paras[n++].classList.remove('wait');if(n<paras.length)timer=setTimeout(step,1600);else $('skip').hidden=true};step();
+}
+$('skip').onclick=()=>{clearTimeout(timer);paras.forEach(p=>p.classList.remove('wait'));$('skip').hidden=true};
+$('start').onclick=()=>{$('music').hidden=$('nav').hidden=false;play();show(0)};
+$('next').onclick=()=>show(at+1);$('back').onclick=()=>show(at-1);$('again').onclick=()=>show(0);
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true'));
+
+/* Kejutan kecil */
+const notes=['Kamu menemukan bintang rahasia. Sama seperti aku yang senang menemukan kamu.','Psst... cerita random kamu selalu boleh mampir ke aku.','Jangan lupa minum air dan istirahat ya, orang favoritku.'];
+let note=0,hide;
+$('secret').onclick=()=>{$('toast').textContent=notes[note++%3];$('toast').hidden=false;clearTimeout(hide);hide=setTimeout(()=>$('toast').hidden=true,5000)};
+
+/* Langit */
+const cv=$('sky'),g=cv.getContext('2d');let W,H,stars=[],bits=[],meteor=null;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(170,W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*7}))}
+function burst(x,y,n,v){const c=['#e8cf98','#efb8c8','#c4b5ea','#fbf6ee'][Math.random()*4|0];for(let i=0;i<n;i++){const a=i/n*6.283,s=v*(.4+Math.random()*.6);bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}}
+function fireworks(n){if(calm)return;for(let i=0;i<n;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.1+Math.random()*.4),44,3),i*550)}
+function dot(x,y,r,c,a){g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function draw(t){
+ g.clearRect(0,0,W,H);
+ stars.forEach(s=>dot(s.x,s.y,s.r,'#fbf6ee',calm?.7:.55+.4*Math.sin(t/900+s.p)));
+ bits=bits.filter(b=>(b.l-=.012)>0);
+ bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.025;b.vx*=.98;dot(b.x,b.y,1.8,b.c,b.l)});
+ if(!calm){
+  if(!meteor&&Math.random()<.004)meteor={x:Math.random()*W,y:Math.random()*H*.4,l:1};
+  if(meteor){const m=meteor;g.globalAlpha=m.l;g.strokeStyle='#e8cf98';g.beginPath();g.moveTo(m.x,m.y);g.lineTo(m.x-70,m.y-35);g.stroke();m.x+=9;m.y+=4.5;if((m.l-=.02)<=0)meteor=null}
+  if(at===6&&Math.random()<.3)bits.push({x:Math.random()*W,y:H,vx:0,vy:-2-Math.random()*2,l:1,c:'#e8cf98'});
+  requestAnimationFrame(draw);
+ }
+}
+addEventListener('pointerdown',e=>{if(!calm&&!e.target.closest('button'))burst(e.clientX,e.clientY,12,1.6)});
+addEventListener('resize',()=>{size();if(calm)draw(0)});
+size();draw(0);tick();setInterval(tick,250);
+</script>
+</body>
+</html>
